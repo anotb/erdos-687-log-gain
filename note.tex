@@ -70,17 +70,16 @@ Banks, Ford and Tao \cite[\S2.3]{bft} for each further prime \(p\). Its cost
 is proportional to \(1/p\). The reciprocal sum is small enough throughout
 the range \(z<p\le z(\log z)^{1/16}\) to ensure that at least one integer remains.
 The admissible exponent depends on two constants in the reference calculation
-of \cite[\S6]{oai}. We evaluate one more term of its loss series exactly and
-bound its cost mass more closely.
+of \cite[\S6]{oai}. We evaluate one more term of its loss series exactly, bound its cost mass
+more closely, and rebalance the error budget of \cite[\S11.1]{oai}.
 
 \subsection*{AI Declaration}
 Rahil Banthia directed the investigation. OpenAI Codex (GPT-6) was used to
 identify the combination of sieve estimates, develop the proofs of the two
 bounds, calculate the constants, search the literature, draft and revise the
 manuscript, and write and run the formal proofs and the numerical checks.
-For this revision, Anthropic's Claude, used through Claude Code, checked the
-constants, sharpened them to give the exponent \(1/8\), wrote the corresponding
-formal proofs and numerical checks, and revised the manuscript.
+Anthropic's Claude (via Claude Code) and Google's Gemini 4 Neon (via Antigravity)
+assisted with this revision.
 
 \section{The covering bound}
 
@@ -99,8 +98,8 @@ for \(p\le t\). For all sufficiently large \(z\), uniformly in the classes,
  |S_z|\ \ge\ 0.127\,N\frac{\log L}{L^2}.
  \label{eq:core}
 \end{equation}
-We give the constants in this application of \cite[Theorem 1.2]{oai}. In the notation of
-its Proposition 6.3 the normalized reference margin is
+We give the constants in this application of \cite[Theorem 1.2]{oai}. Using \(I\) and
+\(M_g\) from its Proposition 6.3, set
 \(Q=-1/100+2I/M_g\).
 
 Put \(\lambda=\log 2\). The loss expansion in \cite[\S6]{oai} gives
@@ -124,9 +123,10 @@ over \(2\ge x_1\ge x_2\ge x_3\ge x_4\ge1\). Integrate in \(x_1,x_2,x_3\) in turn
 each from the next variable up to \(2\), and then in \(x_4\) from \(1\) to \(2\).
 Since \(\int_y^2x^k\log^e(2/x)\,dx\) is a polynomial in \(y^{\pm1}\) and \(\log(2/y)\),
 every partial integral is a polynomial in the remaining variables, their
-reciprocals and the logarithms \(\log(2/x_j)\). This gives the stated value of \(L_4\).
-For the tail, replace \(1/m\) by \(1/5\) in the positive correction to the
-tail estimate in \cite[\S6]{oai}, and sum using
+reciprocals and the logarithms \(\log(2/x_j)\). This gives the stated value of \(L_4\);
+the numerical checks listed under Mathematical software carry out the integration exactly.
+For the tail, replace \(1/m\) by \(1/5\) in the correction to the
+tail estimate in \cite[\S6]{oai}, which is positive since \(\lambda>2/3\), and sum using
 \(\sum_{m\ge0}(m+1)^2t^m/m!=e^t(t^2+3t+1)\) and \(e^\lambda=2\).
 Substituting \(0.69314<\lambda<0.69315\) bounds the four losses above by
 \(0.626785,\ 0.504811,\ 0.136329,\ 0.059489\), respectively. Thus \(I>0.339\).
@@ -151,13 +151,13 @@ Keep only these ranges, and bound \(d_1\) below by \(d_1(3)\) on \([2,3]\) and b
  K=\tfrac{16}{3}\log3-\tfrac{20}{3}\log2-\tfrac23
    +d_1(3)(2-\log2)+d_1(4)(2+\log2-2\log3)>0.6445 .
 \]
-Since \(H_n-\log(n+1/2)\) decreases to \(\gamma\), we have
+With \(H_n=\sum_{j\le n}1/j\), the sequence \(H_n-\log(n+1/2)\) decreases to \(\gamma\), so
 \(\gamma<H_4-\log(9/2)<\log 1.79\). Hence \(M_g<4.853\) and
 \(Q>-0.01+2(0.339)/4.853>0.129\).
 
 Take \(c_L=0.129e^\gamma\) in \cite[\S11.1]{oai}. There the absolute errors from the
 tail, the good compact nodes and the retained bad compact nodes are each bounded
-by \((c_L/8)YV_0/B^2\). Each bound comes from parameters fixed after the target
+by \((c_L/8)NV_0/B^2\). Each bound comes from parameters fixed after the target
 fraction, so \(c_L/8\) may be replaced by \(c_L/200\). The final comparison there
 then gives \(|S_z|\ge (1-3/200)c_L N V_0/B^2\), where \(w=L/(\log L)^2\),
 \(B=L/\log w\) and \(V_0=\prod_{p\le w}(1-1/p)\). Mertens' formula gives
@@ -192,12 +192,11 @@ and \(L\sim\log x\). The bound follows from \(N\le x^2/L^{2+2\kappa}\).
 \begin{remark}
 The same proof gives \(Y(x)\ll x^2/(\log x)^{2+2\kappa}\) for every fixed
 \(\kappa\) with \(2\kappa<Q\), so the exponent is limited only by the numerical
-values of \(I\) and \(M_g\). In an unpublished numerical computation, exact
-evaluation of \(L_m\) for \(m\le16\) gives \(I=0.35934\ldots\), and quadrature of
-the delay equations gives \(M_g=4.5646\ldots\), so \(Q=0.1474\ldots\). This would
-give every exponent below about \(2.147\) for \(Y\), and below about \(0.147\)
-in the corollary below. The bound for \(M_g\) in that computation uses interval
-arithmetic that has not been independently verified, so we do not claim it here.
+values of \(I\) and \(M_g\). Numerically, exact evaluation of \(L_m\) for
+\(m\le16\) gives \(I=0.35934\ldots\) and the delay equations give
+\(M_g=4.5645\ldots\), so \(Q=0.1474\ldots\), which would allow every exponent
+below about \(2.147\) for \(Y\) and \(0.147\) in the corollary. We do not prove
+that bound for \(M_g\) here.
 \end{remark}
 
 \section{Arbitrary sets of prime divisors}
@@ -209,7 +208,7 @@ As \(k\to\infty\), \(h(k)\ll k^2/(\log k)^{1/8}\).
 \begin{proof}
 Set \(x=k\log k\) and choose \(z,N\) as above. For any \(d\) with
 \(\omega(d)\le k\) and any interval starting at \(b+1\), take
-\(a_p\equiv-b\bmod p\) for \(p\mid d\), assigning the other primes through \(x\)
+\(a_p\equiv-b\bmod p\) for \(p\mid d\) with \(p\le x\), assigning the other primes through \(x\)
 arbitrary classes. At most \(k\) divisor primes exceed \(x\).
 For each such prime the interval in progression coordinates has length at most
 \(\lceil N/x\rceil+2\). Applying the upper sieve on an enclosing segment of this
@@ -220,7 +219,7 @@ length as in \cite[\S11.2]{oai} bounds the total further loss by
  = o\!\left(N\frac{\log L}{L^2}\right).
 \]
 A survivor yields an integer coprime to \(d\) in the original interval. Thus
-\(j(d)\le N\ll k^2/(\log k)^{2\kappa}\).
+\(j(d)\le N\ll k^2/(\log k)^{1/8}\).
 \end{proof}
 
 \section*{Mathematical software}

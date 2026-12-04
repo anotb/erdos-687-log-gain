@@ -129,7 +129,7 @@ def main():
     loss_tail = brace * series / 2
     require(loss_tail < F(59489, 1000000), "tail of the loss series")
     i_lower = F(8, 3) - 1 - loss2 - loss3 - loss4 - loss_tail
-    require(i_lower > F(339, 1000), "signed integral lower bound")
+    require(i_lower > F(3392, 10000), "signed integral lower bound")
     decimals = F(626785 + 504811 + 136329 + 59489, 1000000)
     require(F(8, 3) - 1 - decimals > F(339, 1000), "signed integral from the decimal bounds")
 

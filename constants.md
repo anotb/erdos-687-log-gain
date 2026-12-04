@@ -35,8 +35,10 @@ For $m=4$ the integrand is $\bigl(((x_1+x_2+x_3+2x_4)^3-(x_1+2x_2)^3)/12-(x_3+2x
 
 $$
 \int_y^2\frac{\ell(x)^e}{x}\,dx=\frac{\ell(y)^{e+1}}{e+1},\qquad
-\int_y^2x^k\ell(x)^e\,dx=-\frac{y^{k+1}\ell(y)^e}{k+1}+\frac{e}{k+1}\int_y^2x^k\ell(x)^{e-1}\,dx\quad(k\ne-1),
+\int_y^2x^k\ell(x)^e\,dx=-\frac{y^{k+1}\ell(y)^e}{k+1}+\frac{e}{k+1}\int_y^2x^k\ell(x)^{e-1}\,dx\quad(k\ne-1,\ e\ge1),
 $$
+
+and for $e=0$, $\int_y^2x^k\,dx=(2^{k+1}-y^{k+1})/(k+1)$ when $k\ne-1$,
 
 so each partial integral stays a polynomial in the remaining variables, their reciprocals and $\ell$. At the end $\ell(1)=\lambda$ and
 
@@ -121,4 +123,4 @@ Choose $c_L=0.129\,e^\gamma$. By the strict limiting margin this is an admissibl
 
 ## Sharper numerics
 
-The argument gives every exponent $2+2\kappa$ with $2\kappa<Q$. Evaluating $L_m$ exactly for $m\le16$ gives $I=0.3593448\ldots$, and numerical solution of the delay equations gives $M_g=4.564586\ldots$, so $Q=0.14745\ldots$ and the method would reach every exponent below about $2.147$. That computation is unpublished, and its bound for $M_g$ relies on interval arithmetic that has not been independently verified, so it is not used here.
+The argument gives every exponent $2+2\kappa$ with $2\kappa<Q$. Evaluating $L_m$ exactly for $m\le16$ gives $I=0.3593448\ldots$, and numerical solution of the delay equations gives $M_g=4.564586\ldots$, so $Q=0.147449\ldots$ and the method would reach every exponent below about $2.147$. That bound for $M_g$ is not proved here.
