@@ -18,7 +18,9 @@ OpenAI’s survivor theorem counts the integers left uncovered after sieving an 
 
 ## Sources and verification
 
-The [LaTeX manuscript](note.tex) contains both proofs. The [arithmetic appendix](constants.md) gives the numerical bounds used in the paper. To reproduce the rational calculations, run `python verify_constants.py`.
+The [manuscript](note.pdf) gives both proofs and relates the covering problem to gaps between integers coprime to a primorial. [LaTeX source](note.tex)
+
+The [arithmetic appendix](constants.md) gives the numerical bounds used in the paper. To reproduce the rational calculations, run `python verify_constants.py`.
 
 Lean 4.34.1 proves both bounds from the pinned Jacobsthal and sieve libraries. The formal proof uses a survivor coefficient of $0.0339$ and a progression coefficient of $2.14$. [Covering theorem](lean434/ExplicitUnrestricted.lean) · [Jacobsthal theorem](lean434/GeneralKExact.lean) · [Reproduce the proof](lean434/README.md)
 

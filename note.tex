@@ -6,9 +6,8 @@
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=linkblue,
   pdfauthor={Rahil Banthia},pdftitle={A logarithmic gain for unrestricted prime coverings}]{hyperref}
 
-\newtheorem*{theorem}{Theorem}
-\newtheorem*{corollary}{Corollary}
-\newcommand{\formalstatus}{The \href{https://github.com/anotb/erdos-687-log-gain/tree/v0.1.0/lean434}{Lean 4 proofs} use a survivor coefficient of \(0.0339\) in \eqref{eq:core} and a progression coefficient of \(2.14\).}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\OpenAIpaper}{https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{2pt}
@@ -18,15 +17,64 @@
 \vspace{7pt}
 {\large Rahil Banthia\par}
 \vspace{4pt}
-Working paper v0.1.0, 3 December 2026
+3 December 2026
 \end{center}
 
-\noindent
-Let \(Y(x)\) be the largest integer \(y\) for which \([1,y]\cap\mathbb Z\) can be covered
-by one residue class modulo each prime \(p\le x\). Van Veen \cite{scholia} deduced
-\(Y(x)\ll x^2\big/((\log x)^2(\log\log x)^2)\) from OpenAI's bound for Jacobsthal's
-function \cite{oai}. We obtain a further logarithmic saving by applying the progression
-estimate of Banks, Ford and Tao \cite{bft} to the survivor count in \cite{oai}.
+\begin{abstract}
+Let \(Y(x)\) be the greatest length of an interval of consecutive integers
+coverable by one residue class modulo each prime up to \(x\).
+We prove \(Y(x)\ll x^2/(\log x)^{2+1/32}\). For a modulus with at most \(k\)
+distinct prime factors, we also bound the maximum gap between consecutive
+integers coprime to the modulus by \(O(k^2/(\log k)^{1/32})\). The proof counts
+integers that survive an initial sieve, then sums the losses from the additional
+primes after extending the sieve cutoff by a fixed power of its logarithm.
+\end{abstract}
+
+\section{Introduction}
+
+Cross out one residue class modulo each prime \(p\le x\), choosing each class
+independently. How long a block of consecutive integers can be crossed out?
+Erd\H{o}s posed this question in inverse form, asking how large a prime
+cutoff is needed to cover a given interval \cite[p.~106]{erdos}. Since a
+translation can be absorbed into the choice of classes, it suffices to consider
+the interval \([1,y]\cap\mathbb Z\). Denote its largest coverable length by \(Y(x)\).
+
+The Chinese remainder theorem connects this question to Jacobsthal's function.
+Write \(P(x)=\prod_{p\le x}p\), and let \(j(d)\) be the least length such that every
+interval of that many consecutive integers contains an integer coprime to \(d\).
+Given classes \(a_p\bmod p\), choose \(b\equiv-a_p\bmod p\) for every prime \(p\le x\).
+Then an offset \(n\) is covered exactly when \(b+n\) shares a prime divisor with
+\(P(x)\). Conversely, each \(b\) gives such a choice of classes. Thus
+\[
+ Y(x)=j(P(x))-1.
+\]
+Adding a sufficiently large multiple of \(P(x)\) to \(b\) makes the covered
+integers composite. This is the connection with constructions of large prime gaps
+used, for example, by Ford, Green, Konyagin, Maynard and Tao \cite[\S1]{fgkmt}.
+
+Write \(h(k)=\max_{\omega(d)\le k}j(d)\), with \(d\) ranging over positive
+integers and \(\omega(d)\) the number of distinct prime divisors of \(d\).
+Iwaniec \cite{iwaniec} proved \(h(k)\ll k^2(\log(2k))^2\). Since \(P(x)\) has
+\(\pi(x)\) prime factors, this gives \(Y(x)\ll x^2\). More recently OpenAI
+\cite[Theorem 1.1]{oai} proved \(h(k)\ll k^2/(\log\log(3k))^2\).
+For the primorial, van Veen \cite{scholia} deduced the bound
+\(Y(x)\ll x^2/((\log x)^2(\log\log x)^2)\).
+
+We obtain a fixed power of \(\log x\) in place of the factor
+\((\log\log x)^2\). The quantitative sieve underlying \cite{oai}
+bounds the number of integers still uncovered after the primes through a
+cutoff \(z\). To increase the cutoff, we use the progression estimate of
+Banks, Ford and Tao \cite[\S2.3]{bft} for each further prime \(p\). Its cost
+is proportional to \(1/p\). The reciprocal sum is small enough throughout
+the range \(z<p\le z(\log z)^{1/64}\) to ensure that at least one integer remains.
+
+\subsection*{AI Declaration}
+Rahil Banthia directed the investigation. OpenAI Codex (GPT-6) was used to
+identify the combination of sieve estimates, develop the proofs of the two
+bounds, calculate the constants, search the literature, draft and revise the
+manuscript, and write and run the formal proofs and the numerical checks.
+
+\section{The covering bound}
 
 \begin{theorem}
 As \(x\to\infty\),
@@ -79,7 +127,6 @@ progression estimate in \cite[\S2.3]{bft} gives, for each prime \(z<p\le x\),
 Indeed, their bound is \(2(N/p)/\log(2N/p)\), and \(\log(2N/p)\sim L\) uniformly in
 this range.
 
-\newpage
 By partial summation and the prime number theorem,
 \[
  \sum_{z<p\le x}\frac1p
@@ -96,9 +143,7 @@ Hence \(Y(x)<N\). Every sufficiently large \(x\) has the form \(z(\log z)^\kappa
 and \(L\sim\log x\). The bound follows from \(N\le x^2/L^{2+2\kappa}\).
 \end{proof}
 
-Let \(j(d)\) denote the least length such that every interval of that many consecutive
-integers contains an integer coprime to \(d\). Write \(h(k)=\max_{\omega(d)\le k}j(d)\),
-where \(\omega(d)\) counts the distinct prime divisors of \(d\).
+\section{Arbitrary sets of prime divisors}
 
 \begin{corollary}
 As \(k\to\infty\), \(h(k)\ll k^2/(\log k)^{1/32}\).
@@ -121,20 +166,30 @@ A survivor yields an integer coprime to \(d\) in the original interval. Thus
 \(j(d)\le N\ll k^2/(\log k)^{2\kappa}\).
 \end{proof}
 
-\noindent\textit{Formalization.} \formalstatus
+\section*{Mathematical software}
+Both bounds have been formally proved in Lean 4.34.1. The Lean proof uses a
+survivor coefficient of \(0.0339\) and a progression coefficient of \(2.14\).
+A separate Python program checks the numerical inequalities used in
+\eqref{eq:core} with exact rational arithmetic. The
+\href{https://github.com/anotb/erdos-687-log-gain/releases/download/v0.1.0/erdos-687-log-gain-v0.1.0.zip}{versioned archive}
+contains the proofs, their build instructions and the numerical checks.
 
-\smallskip
-\noindent\textit{Acknowledgment.}
-Rahil Banthia directed the investigation. OpenAI Codex assisted with derivation, drafting
-and Lean formalization.
-
-\begin{thebibliography}{3}
+\begin{thebibliography}{6}
 \small
-\bibitem{oai} OpenAI. \href{\OpenAIpaper}{\emph{A quadratic bound for Jacobsthal's function}}.
-Manuscript, September 2026.
 \bibitem{bft} W.~Banks, K.~Ford and T.~Tao.
 \href{https://doi.org/10.1007/s00222-023-01199-0}{Large prime gaps and probabilistic models}.
 \emph{Invent. Math.} \textbf{233} (2023), 1471--1518.
+\bibitem{erdos} P.~Erd\H{o}s.
+\href{https://www.renyi.hu/~p_erdos/1980-03.pdf}{A survey of problems in combinatorial number theory}.
+\emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+\bibitem{fgkmt} K.~Ford, B.~Green, S.~Konyagin, J.~Maynard and T.~Tao.
+\href{https://arxiv.org/abs/1412.5029}{Long gaps between primes}.
+\emph{J. Amer. Math. Soc.} \textbf{31} (2018), 65--105.
+\bibitem{iwaniec} H.~Iwaniec.
+\href{https://doi.org/10.1515/dema-1978-0121}{On the problem of Jacobsthal}.
+\emph{Demonstratio Math.} \textbf{11} (1978), 225--232.
+\bibitem{oai} OpenAI. \href{\OpenAIpaper}{\emph{A quadratic bound for Jacobsthal's function}}.
+Manuscript, September 2026.
 \bibitem{scholia} H.~J.~van Veen.
 \href{https://github.com/30k30/scholia/tree/b072c89c3edac06521868e32cc15b2bc91bd8533/erdos-687}{\emph{Erd\H{o}s \#687 from the quadratic Jacobsthal bound}}.
 Scholia, October 2026.
