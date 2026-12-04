@@ -1,0 +1,25 @@
+{
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "checks": {
+    "LogGain": {
+      "sha256": "fa5480ae42c2f0336fec8d33a00a1c2bfdbf6241669bc674916fe3d0da554985",
+      "stdout": "'LogGain.fixed_log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.fixed_log_gain_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "PrimeMass": {
+      "sha256": "1faa706e3d4585b8e4196e1dd9923daa827a9914ec9a212298f4e5a741388a37",
+      "stdout": "'DyadicPrimeMass.prime_mass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "Combined": {
+      "sha256": "b1f85a4fc34a9bcb08640416d8e700de696ff0222ce39bad831eac0189876a63",
+      "stdout": "'LogGain.improved_of_core_and_progression' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "Explicit": {
+      "sha256": "3a64e9a0b6d0fb28e8dc840920d23bd069ff01b56c2e669f79cf98d2bc1db63a",
+      "stdout": "'LogGain.Explicit.explicit_log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    }
+  }
+}
