@@ -1,8 +1,10 @@
 {
   "ExplicitUnrestricted": [
+    "LogGain.Verified.one_eighth",
     "LogGain.Verified.one_thirty_second"
   ],
   "GeneralKExact": [
+    "LogGain.GeneralK.signed_jacobsthal_log_1_8",
     "LogGain.GeneralK.signed_jacobsthal_log_1_32"
   ],
   "Comparison": [
