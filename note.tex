@@ -8,6 +8,8 @@
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
 \newcommand{\OpenAIpaper}{https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{2pt}
@@ -17,15 +19,15 @@
 \vspace{7pt}
 {\large Rahil Banthia\par}
 \vspace{4pt}
-3 December 2026
+4 December 2026
 \end{center}
 
 \begin{abstract}
 Let \(Y(x)\) be the greatest length of an interval of consecutive integers
 coverable by one residue class modulo each prime up to \(x\).
-We prove \(Y(x)\ll x^2/(\log x)^{2+1/32}\). For a modulus with at most \(k\)
+We prove \(Y(x)\ll x^2/(\log x)^{2+1/8}\). For a modulus with at most \(k\)
 distinct prime factors, we also bound the maximum gap between consecutive
-integers coprime to the modulus by \(O(k^2/(\log k)^{1/32})\). The proof counts
+integers coprime to the modulus by \(O(k^2/(\log k)^{1/8})\). The proof counts
 integers that survive an initial sieve, then sums the losses from the additional
 primes after extending the sieve cutoff by a fixed power of its logarithm.
 \end{abstract}
@@ -66,20 +68,26 @@ bounds the number of integers still uncovered after the primes through a
 cutoff \(z\). To increase the cutoff, we use the progression estimate of
 Banks, Ford and Tao \cite[\S2.3]{bft} for each further prime \(p\). Its cost
 is proportional to \(1/p\). The reciprocal sum is small enough throughout
-the range \(z<p\le z(\log z)^{1/64}\) to ensure that at least one integer remains.
+the range \(z<p\le z(\log z)^{1/16}\) to ensure that at least one integer remains.
+The admissible exponent depends on two constants in the reference calculation
+of \cite[\S6]{oai}. We evaluate one more term of its loss series exactly and
+bound its cost mass more closely.
 
 \subsection*{AI Declaration}
 Rahil Banthia directed the investigation. OpenAI Codex (GPT-6) was used to
 identify the combination of sieve estimates, develop the proofs of the two
 bounds, calculate the constants, search the literature, draft and revise the
 manuscript, and write and run the formal proofs and the numerical checks.
+For this revision, Anthropic's Claude, used through Claude Code, checked the
+constants, sharpened them to give the exponent \(1/8\), wrote the corresponding
+formal proofs and numerical checks, and revised the manuscript.
 
 \section{The covering bound}
 
 \begin{theorem}
 As \(x\to\infty\),
 \[
- Y(x)\ll \frac{x^2}{(\log x)^{2+1/32}} .
+ Y(x)\ll \frac{x^2}{(\log x)^{2+1/8}} .
 \]
 \end{theorem}
 
@@ -88,37 +96,75 @@ Put \(L=\log z\), \(N=\lfloor z^2/L^2\rfloor\), and fix arbitrary classes
 \(a_p\bmod p\). Write \(S_t\) for the integers in \([1,N]\) outside the classes
 for \(p\le t\). For all sufficiently large \(z\), uniformly in the classes,
 \begin{equation}
- |S_z|\ \ge\ 0.0313\,N\frac{\log L}{L^2}.
+ |S_z|\ \ge\ 0.127\,N\frac{\log L}{L^2}.
  \label{eq:core}
 \end{equation}
 We give the constants in this application of \cite[Theorem 1.2]{oai}. In the notation of
 its Proposition 6.3 the normalized reference margin is
-\(Q=-1/100+2I/M_g\), with \(0<M_g\le 4e^\gamma\). Put \(\lambda=\log 2\). The
-loss expansion in that proposition gives
+\(Q=-1/100+2I/M_g\).
+
+Put \(\lambda=\log 2\). The loss expansion in \cite[\S6]{oai} gives
 \[
 \begin{aligned}
- I &= 8/3-1-L_2-L_3-\textstyle\sum_{m\ge4} L_m,\\
- L_2 &=-35/36-\lambda^2+3\lambda,\qquad
- L_3=623/432-19\lambda/12+\lambda^2/3,\\
- \sum_{m\ge4}L_m &\le
- \frac12\left(\frac{3}{4\lambda^2}+\frac{3}{8\lambda}\right)
- \left(1+2\lambda-\frac52\lambda^2-\frac83\lambda^3\right).
+ I &= 8/3-1-L_2-L_3-L_4-\textstyle\sum_{m\ge5} L_m,\\
+ L_2 &=-\tfrac{35}{36}+3\lambda-\lambda^2,\qquad
+ L_3=\tfrac{623}{432}-\tfrac{19}{12}\lambda+\tfrac13\lambda^2,\\
+ L_4 &=-\tfrac{323}{288}+\tfrac{443}{432}\lambda+\tfrac{71}{72}\lambda^2
+       +\tfrac{5}{18}\lambda^3-\tfrac1{12}\lambda^4,\\
+ \sum_{m\ge5}L_m &\le
+ \frac12\left(\frac{4}{5\lambda^2}+\frac{3}{10\lambda}\right)
+ \left(1+2\lambda-\frac52\lambda^2-\frac83\lambda^3-\frac{25}{24}\lambda^4\right).
 \end{aligned}
 \]
-For the last inequality, replace \(1/m\) by \(1/4\) in the positive correction to the
+The fourth loss is the integral of
+\[
+ \frac{\bigl((x_1+x_2+x_3+2x_4)^3-(x_1+2x_2)^3\bigr)/12-(x_3+2x_4-x_2)}{x_1x_2x_3x_4^2}
+\]
+over \(2\ge x_1\ge x_2\ge x_3\ge x_4\ge1\). Integrate in \(x_1,x_2,x_3\) in turn,
+each from the next variable up to \(2\), and then in \(x_4\) from \(1\) to \(2\).
+Since \(\int_y^2x^k\log^e(2/x)\,dx\) is a polynomial in \(y^{\pm1}\) and \(\log(2/y)\),
+every partial integral is a polynomial in the remaining variables, their
+reciprocals and the logarithms \(\log(2/x_j)\). This gives the stated value of \(L_4\).
+For the tail, replace \(1/m\) by \(1/5\) in the positive correction to the
 tail estimate in \cite[\S6]{oai}, and sum using
-\(\sum_{m\ge0}(m+1)^2t^m/m!=e^t(t^2+3t+1)\).
-Substituting \(0.69314<\lambda<0.69315\) bounds the three losses above by
-\(0.626785,\ 0.504811,\ 0.312321\), respectively. Thus \(I>0.2227\).
-Also \(\gamma\le H_{16}-4\log 2 < 0.609 < \log(37/20)\), so \(Q>0.0501\).
+\(\sum_{m\ge0}(m+1)^2t^m/m!=e^t(t^2+3t+1)\) and \(e^\lambda=2\).
+Substituting \(0.69314<\lambda<0.69315\) bounds the four losses above by
+\(0.626785,\ 0.504811,\ 0.136329,\ 0.059489\), respectively. Thus \(I>0.339\).
 
-Take \(c_L=0.0501e^\gamma\) in \cite[\S11.1]{oai}. The final comparison there gives
-\(|S_z|\ge (5/8)c_L N V_0/B^2\), where \(w=L/(\log L)^2\), \(B=L/\log w\) and
-\(V_0=\prod_{p\le w}(1-1/p)\). Mertens' formula gives
-\(V_0/B^2\sim e^{-\gamma}\log L/L^2\). Since \((5/8)\cdot 0.0501=0.0313125\),
+By \cite[Lemma 4.4]{oai},
+\(M_g=\int_2^\infty\phi_\mathrm{e}(s)g(s)\,ds+\int_1^\infty(1-s^{-2})\phi_\mathrm{o}(s)g(s)\,ds\),
+where \(g(s)=\log(1+1/s)\) and \(\phi_\mathrm{e},\phi_\mathrm{o}>0\) are the derivative
+weights of \cite[\S4]{oai}. The computation proving \(M_g\le4e^\gamma\) there shows
+that \(\int_2^\infty\phi_\mathrm{e}(s)\,ds/s+\int_1^\infty\phi_\mathrm{o}(s)\,ds/s=4e^\gamma\).
+Put \(d_1(s)=1/s-g(s)\) and \(d_2(s)=1/s-(1-s^{-2})g(s)\). Both are positive, and
+\(d_1\) decreases. Hence
+\[
+ M_g=4e^\gamma-\int_2^\infty\phi_\mathrm{e}(s)d_1(s)\,ds-\int_1^\infty\phi_\mathrm{o}(s)d_2(s)\,ds .
+\]
+By \cite[\S4]{oai}, \(\phi_\mathrm{o}=2e^\gamma\) on \([1,3]\) and
+\(\phi_\mathrm{e}=2e^\gamma\psi\) on \([2,4]\), where \(\psi(s)=s/(s-1)-\log(s-1)\).
+Keep only these ranges, and bound \(d_1\) below by \(d_1(3)\) on \([2,3]\) and by
+\(d_1(4)\) on \([3,4]\). The functions \(1/s-(s+1)^2s^{-1}\log(1+1/s)\) and
+\(2s-1+(2-s)\log(s-1)\) are primitives of \(d_2\) and \(\psi\). Therefore
+\(M_g\le2e^\gamma(2-K)\), where
+\[
+ K=\tfrac{16}{3}\log3-\tfrac{20}{3}\log2-\tfrac23
+   +d_1(3)(2-\log2)+d_1(4)(2+\log2-2\log3)>0.6445 .
+\]
+Since \(H_n-\log(n+1/2)\) decreases to \(\gamma\), we have
+\(\gamma<H_4-\log(9/2)<\log 1.79\). Hence \(M_g<4.853\) and
+\(Q>-0.01+2(0.339)/4.853>0.129\).
+
+Take \(c_L=0.129e^\gamma\) in \cite[\S11.1]{oai}. There the absolute errors from the
+tail, the good compact nodes and the retained bad compact nodes are each bounded
+by \((c_L/8)YV_0/B^2\). Each bound comes from parameters fixed after the target
+fraction, so \(c_L/8\) may be replaced by \(c_L/200\). The final comparison there
+then gives \(|S_z|\ge (1-3/200)c_L N V_0/B^2\), where \(w=L/(\log L)^2\),
+\(B=L/\log w\) and \(V_0=\prod_{p\le w}(1-1/p)\). Mertens' formula gives
+\(V_0/B^2\sim e^{-\gamma}\log L/L^2\). Since \((197/200)\cdot 0.129>0.127\),
 this proves \eqref{eq:core}.
 
-Set \(\kappa=1/64\) and \(x=zL^\kappa\). Since \(\sqrt{N/\log N}<z\), the
+Set \(\kappa=1/16\) and \(x=zL^\kappa\). Since \(\sqrt{N/\log N}<z\), the
 progression estimate in \cite[\S2.3]{bft} gives, for each prime \(z<p\le x\),
 \[
  \bigl|S_z\cap(a_p\bmod p)\bigr|
@@ -137,16 +183,27 @@ The endpoint terms are \(O(1/L)\), and the integral is
 \((1+o(1))\log(1+\kappa\log L/L)\). Summing the losses in this band and applying
 \eqref{eq:core}, we obtain
 \[
- |S_x|\ \ge\ (0.0313-1/32-o(1))\,N\frac{\log L}{L^2}>0.
+ |S_x|\ \ge\ (0.127-1/8-o(1))\,N\frac{\log L}{L^2}>0.
 \]
 Hence \(Y(x)<N\). Every sufficiently large \(x\) has the form \(z(\log z)^\kappa\),
 and \(L\sim\log x\). The bound follows from \(N\le x^2/L^{2+2\kappa}\).
 \end{proof}
 
+\begin{remark}
+The same proof gives \(Y(x)\ll x^2/(\log x)^{2+2\kappa}\) for every fixed
+\(\kappa\) with \(2\kappa<Q\), so the exponent is limited only by the numerical
+values of \(I\) and \(M_g\). In an unpublished numerical computation, exact
+evaluation of \(L_m\) for \(m\le16\) gives \(I=0.35934\ldots\), and quadrature of
+the delay equations gives \(M_g=4.5646\ldots\), so \(Q=0.1474\ldots\). This would
+give every exponent below about \(2.147\) for \(Y\), and below about \(0.147\)
+in the corollary below. The bound for \(M_g\) in that computation uses interval
+arithmetic that has not been independently verified, so we do not claim it here.
+\end{remark}
+
 \section{Arbitrary sets of prime divisors}
 
 \begin{corollary}
-As \(k\to\infty\), \(h(k)\ll k^2/(\log k)^{1/32}\).
+As \(k\to\infty\), \(h(k)\ll k^2/(\log k)^{1/8}\).
 \end{corollary}
 
 \begin{proof}
@@ -167,11 +224,15 @@ A survivor yields an integer coprime to \(d\) in the original interval. Thus
 \end{proof}
 
 \section*{Mathematical software}
-Both bounds have been formally proved in Lean 4.34.1. The Lean proof uses a
-survivor coefficient of \(0.0339\) and a progression coefficient of \(2.14\).
-A separate Python program checks the numerical inequalities used in
+Both bounds have been formally proved in Lean 4.34.1. The Lean proof uses the
+same value of \(L_4\) and the same bound \(M_g<4.853\), with a slightly weaker
+majorant for the later losses (\(I>0.3328\)). In place of \cite[\S2.3]{bft} it uses
+a Selberg sieve bound with progression coefficient \(2.001\), and its survivor
+coefficient is \(0.1251\). It also checks the reallocation of the error budget
+in \cite[\S11.1]{oai}. A separate Python program recomputes \(L_2\), \(L_3\) and
+\(L_4\) by exact integration and checks the numerical inequalities used in
 \eqref{eq:core} with exact rational arithmetic. The
-\href{https://github.com/anotb/erdos-687-log-gain/releases/download/v0.1.0/erdos-687-log-gain-v0.1.0.zip}{versioned archive}
+\href{https://github.com/anotb/erdos-687-log-gain/releases/download/v0.2.0/erdos-687-log-gain-v0.2.0.zip}{versioned archive}
 contains the proofs, their build instructions and the numerical checks.
 
 \begin{thebibliography}{6}
