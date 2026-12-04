@@ -73,14 +73,6 @@ The admissible exponent depends on two constants in the reference calculation
 of \cite[\S6]{oai}. We evaluate one more term of its loss series exactly, bound its cost mass
 more closely, and rebalance the error budget of \cite[\S11.1]{oai}.
 
-\subsection*{AI Declaration}
-Rahil Banthia directed the investigation. OpenAI Codex (GPT-6) was used to
-identify the combination of sieve estimates, develop the proofs of the two
-bounds, calculate the constants, search the literature, draft and revise the
-manuscript, and write and run the formal proofs and the numerical checks.
-Anthropic's Claude (via Claude Code) and Google's Gemini 4 Neon (via Antigravity)
-assisted with this revision.
-
 \section{The covering bound}
 
 \begin{theorem}
@@ -231,8 +223,16 @@ coefficient is \(0.1251\). It also checks the reallocation of the error budget
 in \cite[\S11.1]{oai}. A separate Python program recomputes \(L_2\), \(L_3\) and
 \(L_4\) by exact integration and checks the numerical inequalities used in
 \eqref{eq:core} with exact rational arithmetic. The
-\href{https://github.com/anotb/erdos-687-log-gain/releases/download/v0.2.0/erdos-687-log-gain-v0.2.0.zip}{versioned archive}
+\href{https://github.com/anotb/erdos-687-log-gain/releases/download/v0.2.1/erdos-687-log-gain-v0.2.1.zip}{versioned archive}
 contains the proofs, their build instructions and the numerical checks.
+
+\section*{AI declaration}
+Rahil Banthia directed the investigation. OpenAI Codex (GPT-6) was used to
+identify the combination of sieve estimates, develop the proofs of the two
+bounds, calculate the constants, search the literature, draft and revise the
+manuscript, and write and run the formal proofs and the numerical checks.
+Anthropic's Claude (via Claude Code) and Google's Gemini 4 Neon (via Antigravity)
+assisted with this revision.
 
 \begin{thebibliography}{6}
 \small
