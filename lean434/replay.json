@@ -1,0 +1,186 @@
+{
+  "lean": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "upstream_source": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "mathlib_manifest": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "checks": {
+    "LogGain": {
+      "sha256": "e9520aa6d4b73f908ec9ce0ef7dfd64d1795baf30780d9c73bfb8e52e6b7f2ca",
+      "elapsed_seconds": 10.45,
+      "stdout": "LogGain.lean:89:56: warning: This simp argument is unused:\n  Classical.not_imp\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [mem_survivors, hI, true_and, not_forall, not_not] at ht\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'LogGain.fixed_log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.fixed_log_gain_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "PrimeMass": {
+      "sha256": "ef9ee92f6ed3b3ae4941da443e43c0dfebfbcb86e699a5ddc1ac21120acf9018",
+      "elapsed_seconds": 10.51,
+      "stdout": "'DyadicPrimeMass.prime_mass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "ReferenceCoefficients": {
+      "sha256": "e8de194695141181c9e8ab6ec1260ad945bd558dc49920431bfbced7a7264e6c",
+      "elapsed_seconds": 10.59,
+      "stdout": "'LogGain.SharperReference.loss_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.SharperReference.loss_three_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.SharperReference.exp_gamma_lt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "Combined": {
+      "sha256": "b1f85a4fc34a9bcb08640416d8e700de696ff0222ce39bad831eac0189876a63",
+      "elapsed_seconds": 9.35,
+      "stdout": "'LogGain.improved_of_core_and_progression' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "CoreScale": {
+      "sha256": "093f4bb4b051ad2fa5fdd686614d3c4f6bb54124d2e14fab54c0c4518c589d4b",
+      "elapsed_seconds": 10.42,
+      "stdout": "CoreScale.lean:71:42: warning: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nCoreScale.lean:71:42: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n'LogGain.Source.normalized_core_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.Source.core_of_normalized_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "GeneralK": {
+      "sha256": "9e66a783ae921ba229f4c82f2f373daedbd2cd20264a42a791f995379feb445a",
+      "elapsed_seconds": 11.12,
+      "stdout": "'LogGain.GeneralK.general_fixed_gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.GeneralK.general_log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "RetentionBudget": {
+      "sha256": "00e9470a3c8d95e0d91c5e52d1a58b59853c310ec0a8c648c554f51fcf839ae3",
+      "elapsed_seconds": 21.92,
+      "stdout": "'OAI.Erdos970.LogGainRoot.survivors_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "DivisorRuns": {
+      "sha256": "5ba221e55b32a27c381e40fc5232f3b250d979dc72770f6f271d14c7d73801dc",
+      "elapsed_seconds": 9.39,
+      "stdout": "'LogGain.GeneralK.covered_iff_noncoprime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.GeneralK.jacobsthalMax_eq_H' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "CoreCoordinates": {
+      "sha256": "bbe7277b2e18552bad57593279792eccc9e97de531716051845ce99a3a4c191a",
+      "elapsed_seconds": 20.44,
+      "stdout": "'LogGain.Source.normalized_at_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "ShortBoard": {
+      "sha256": "88a7c98fd5f3e3ec2202f59242caa96648573c0581e0470e295fc7fa9a785eda",
+      "elapsed_seconds": 13.41,
+      "stdout": "'LogGain.ProgressionBridge.progression_of_short_board' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.ProgressionBridge.padded_of_short_board' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "SharperReference": {
+      "sha256": "26b1d87a7e4acb511ce7a9975b746de050478676269b4aa760bfa2946fa9d354",
+      "elapsed_seconds": 21.27,
+      "stdout": "'LogGain.SharperReference.reference_margin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "Core": {
+      "sha256": "25d42393d7db1512f85f1706c38721fb93ec8521ec1b3fc85b5e61f39820b308",
+      "elapsed_seconds": 20.01,
+      "stdout": "'LogGain.Source.core' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "SignedIntervals": {
+      "sha256": "88a98b7a63129b19628a1e943957154c289c15358d52aa39277dfb3f1254029a",
+      "elapsed_seconds": 10.92,
+      "stdout": "'LogGain.GeneralK.cover_of_failed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.GeneralK.signed_fixed_gain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "Progression": {
+      "sha256": "6540329edf30f27198b69374ce16392c75e904acb7ed8b1be482bc88c2d3f663",
+      "elapsed_seconds": 23.35,
+      "stdout": "'LogGain.ProgressionBridge.progression_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.ProgressionBridge.padded_progression_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "RetentionNormalization": {
+      "sha256": "ffd4d843cfb3ea5d89b6e6af854402cce96f2ffc74e5905711d786c57c211ea5",
+      "elapsed_seconds": 24.76,
+      "stdout": "'LogGain.Source.core_from_raw' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "ThinPrimeMass": {
+      "sha256": "bcd47a0628d014b3e33e472f7ad6c70fa848d1dd7e29b929e45112af9ddb7cb6",
+      "elapsed_seconds": 21.91,
+      "stdout": "'LogGain.ExactMass.sharp_mass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "GeneralKConsequence": {
+      "sha256": "d7345ae7c368a09c1e7adc6b37abb130a7f3c6aceb50f166cef796d743f701e5",
+      "elapsed_seconds": 21.6,
+      "stdout": "'LogGain.GeneralK.fixed_gain_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.GeneralK.all_runs_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.GeneralK.signed_gain_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "FixedCore": {
+      "sha256": "0bf0ebfae44e72fa5f51ffcf8b090995904658349de89a2183572995376b4af7",
+      "elapsed_seconds": 21.9,
+      "stdout": "'LogGain.Source.core_at_retention' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.Source.core_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "FixedTransfer": {
+      "sha256": "8c1b04ba377471ab58d06ce94314b6f7d40a82c2826019e24b7971135d5aff8c",
+      "elapsed_seconds": 20.13,
+      "stdout": "'LogGain.FixedTransfer.fixed_power' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "SharpSelberg": {
+      "sha256": "bdabe8848684197bc803908e2d5a45be54efb5d8b0ebfda03b956c31d56fd6a6",
+      "elapsed_seconds": 21.13,
+      "stdout": "'LogGain.ProgressionBridge.shortBoard_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.ProgressionBridge.eventually_shortBoard_205' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "HighRetentionCore": {
+      "sha256": "ff07a18d0dd2899d3c43b35abc9ae6788081a32c049e9037914d29f2f101d248",
+      "elapsed_seconds": 19.98,
+      "stdout": "'LogGain.Source.sharp_core_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "FixedGeneralK": {
+      "sha256": "fef3304b6630ae2c09fae5470fa490858966a9c24ff62d80f361e5e3c00f2301",
+      "elapsed_seconds": 19.47,
+      "stdout": "'LogGain.GeneralK.retained_of_fixed_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.GeneralK.signed_fixed_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "SharpProgression": {
+      "sha256": "055b1ea8ea9499fb1f0faa0a8697dd6032b436ccbd242eec08ced6ddf7afc598",
+      "elapsed_seconds": 19.99,
+      "stdout": "'LogGain.ProgressionBridge.sharp_progression_214' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "GeneralKMargin": {
+      "sha256": "07047a31e8291280f4be4155124750d00502c52f809206b36ac8c1018696b268",
+      "elapsed_seconds": 19.79,
+      "stdout": "'LogGain.GeneralK.signed_log_1_32_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "ExplicitUnrestricted": {
+      "sha256": "86a67bed08788ffadd439dff13a5dbcd0351cf289539673c146f0e869b9c4d48",
+      "elapsed_seconds": 20.25,
+      "stdout": "'LogGain.Verified.one_thirty_second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "GeneralKExact": {
+      "sha256": "6cdd99f3924ed30a6f221dabc45cbc675e57ac7a1ac0fb831e85b4887129222e",
+      "elapsed_seconds": 15.1,
+      "stdout": "'LogGain.GeneralK.signed_jacobsthal_log_1_32' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "Comparison": {
+      "sha256": "72ad11cfa1dfb3d1d4cda6e53907925b2cbabe10d552ea325f9fca586ea59014",
+      "elapsed_seconds": 15.9,
+      "stdout": "'LogGain.strictly_improves_comparison_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogGain.strictly_improves_jacobsthal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    }
+  },
+  "fresh_import": "LogGain.Verified.one_thirty_second :\n  (fun x => \u2191(LogGain.Y x)) =O[Filter.atTop] fun x => \u2191x ^ 2 / Real.log \u2191x ^ (2 + 1 / 32)\n'LogGain.Verified.one_thirty_second' depends on axioms: [propext, Classical.choice, Quot.sound]\nLogGain.GeneralK.signed_jacobsthal_log_1_32 :\n  (fun k => \u2191(LogGain.GeneralK.jacobsthalFunction k)) =O[Filter.atTop] fun k => \u2191k ^ 2 / Real.log \u2191k ^ (1 / 32)\n'LogGain.GeneralK.signed_jacobsthal_log_1_32' depends on axioms: [propext, Classical.choice, Quot.sound]\nLogGain.strictly_improves_comparison_bound :\n  (fun x => \u2191(LogGain.Y x)) =o[Filter.atTop] fun x => \u2191x ^ 2 / (Real.log \u2191x ^ 2 * Real.log (Real.log \u2191x) ^ 2)\n'LogGain.strictly_improves_comparison_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nLogGain.strictly_improves_jacobsthal_bound :\n  (fun k => \u2191(LogGain.GeneralK.jacobsthalFunction k)) =o[Filter.atTop] fun k => \u2191k ^ 2 / Real.log (Real.log \u2191k) ^ 2\n'LogGain.strictly_improves_jacobsthal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "leanchecker": {
+    "ExplicitUnrestricted": [
+      "replaying ExplicitUnrestricted",
+      ""
+    ],
+    "GeneralKExact": [
+      "replaying GeneralKExact",
+      ""
+    ],
+    "Comparison": [
+      "replaying Comparison",
+      ""
+    ]
+  },
+  "elapsed_seconds": 260.92,
+  "parallel_builds": 3
+}

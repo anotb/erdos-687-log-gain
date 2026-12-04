@@ -1,0 +1,60 @@
+{
+  "lean": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "toolchain_tarball_sha256": "667394ecf6708a228221eb4919c0bdb419966b7408bcf3089a9096a6f4ae62c9",
+  "release": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "extra_packages": {
+    "AbsorptionCutoff": {
+      "commit": "41c45c6d72e979419e46224bb7b4be5cee31f2b5",
+      "compatibility_patch_sha256": "8b35104dc12f807f594f7a61f7a183d967edcd0e601c7172e0e851e4c3adb3ba"
+    },
+    "PrimeNumberTheoremAnd": {
+      "commit": "c39a751132c88b6e8080b74c74023fd95b3d8be0",
+      "compatibility_patch_sha256": "0890432340c0025973bcfe070b634355fa366cc831595f68526e4c73c8903d82"
+    },
+    "StrongPNT": {
+      "commit": "2f5835c322314f55f1026ec2f139d704b7c45c69",
+      "compatibility_patch_sha256": "2cac5cbef22987314f9293bebcf243d0a3341caaf0227925d1f8d4c31be924d7"
+    }
+  },
+  "compiled_modules": 841,
+  "targets": [
+    "OAI.NumberTheory.Jacobsthal.Conclusions.SourceRootCompletion",
+    "OAI.NumberTheory.Jacobsthal.Estimates.RootCutoffSurvivors",
+    "OAI.NumberTheory.Jacobsthal.Sieve.ClosedEulerIndividualUpper",
+    "OAI.NumberTheory.Jacobsthal.Sieve.ResidueTailUpper",
+    "OAI.NumberTheory.Jacobsthal.Sieve.ResidueCountDifference",
+    "PrimeNumberTheoremAnd.BrunTitchmarsh"
+  ],
+  "method": "Compiled selected modules directly with the pinned lean compiler, dependency-first. Mathlib and its standard packages used the pinned mathlib cache (8908 files).",
+  "source_roots": {
+    "AbsorptionCutoff": 5,
+    "OAI": 804,
+    "PrimeNumberTheoremAnd": 25,
+    "StrongPNT": 7
+  },
+  "first_log_created_utc": "2026-12-04T00:15:39.110116+00:00",
+  "last_compile_recorded_utc": "2026-12-04T01:05:40.450548+00:00",
+  "recorded_build_wall_seconds": 3001.34,
+  "sum_per_module_elapsed_seconds": 17570.06,
+  "compile_exit_code_counts": {
+    "0": 841
+  },
+  "modules_with_diagnostics": 0,
+  "extra_brun_titchmarsh_objects_identical": true,
+  "source_manifest_sha256_lf": "b47e1dda4efc2f333294880902ecbcd9e56fd91ac3cad9ad6e86e48dbf80fee2",
+  "object_manifest_sha256": "a0c80025847f07701ebf8a64bf92e1ab51b3d79f9bc1f62b123984b33bd4cd62",
+  "manifest_algorithm": "For each module in sorted order, hash UTF-8 module name, one NUL byte, and its raw SHA-256 digest. Source bytes use LF. Object bytes are the generated .olean files.",
+  "target_object_hashes": {
+    "OAI.NumberTheory.Jacobsthal.Conclusions.SourceRootCompletion": "ab2ebba73deebc32b8f9ab2d8ed688539950077005ea7c0d52e67e5313c48b33",
+    "OAI.NumberTheory.Jacobsthal.Estimates.RootCutoffSurvivors": "aee02e78ce487aac61519f8fd1fa610de32f258bcf69d8b2b21ab09a5a5c66b0",
+    "OAI.NumberTheory.Jacobsthal.Sieve.ClosedEulerIndividualUpper": "6249f356017bc9c441d23b810bcb16b85958837bbdbabf61cadfead40561eefd",
+    "OAI.NumberTheory.Jacobsthal.Sieve.ResidueTailUpper": "8840e555c89aeae78fe786f2f089d7e8bc41f4fad667fc1934f0fa579bca6a36",
+    "OAI.NumberTheory.Jacobsthal.Sieve.ResidueCountDifference": "128c116398ecddc922658c660198a9ecdbe921a7a70fde60611b8bae5dab6eb0",
+    "PrimeNumberTheoremAnd.BrunTitchmarsh": "24d4dd589cee5d3da556f826a45dd4440e5ee1b6440f1e918f404874c18820b4"
+  },
+  "audit_source": "import OAI.NumberTheory.Jacobsthal.Conclusions.SourceRootCompletion\nimport OAI.NumberTheory.Jacobsthal.Estimates.RootCutoffSurvivors\nimport OAI.NumberTheory.Jacobsthal.Sieve.ClosedEulerIndividualUpper\nimport OAI.NumberTheory.Jacobsthal.Sieve.ResidueTailUpper\nimport OAI.NumberTheory.Jacobsthal.Sieve.ResidueCountDifference\nimport PrimeNumberTheoremAnd.BrunTitchmarsh\n\n#print axioms OAI.Erdos970.Erdos970Final.source_root_survivor_lower\n#print axioms OAI.Erdos970.NumberTheoryLean.RootCutoffSurvivors.cutoff_lower_of_root_lower\n#print axioms OAI.Erdos970.ErdosInverseTail.sieve_tail_upper\n",
+  "stdout": "'OAI.Erdos970.Erdos970Final.source_root_survivor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.Erdos970.NumberTheoryLean.RootCutoffSurvivors.cutoff_lower_of_root_lower' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'OAI.Erdos970.ErdosInverseTail.sieve_tail_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "exit_code": 0
+}

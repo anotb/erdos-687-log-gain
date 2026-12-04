@@ -1,33 +1,27 @@
 # A logarithmic gain for unrestricted prime coverings
 
-**Rahil Banthia · Working paper v0.1.0 · December 3, 2026**
+Rahil Banthia · December 3, 2026
 
-Let $Y(x)$ be the greatest number of consecutive positions that can be covered by choosing one residue class for each prime up to $x$. As $x$ tends to infinity, the [research note](note.pdf) derives
+Choose one residue class modulo each prime up to $x$. How long an interval can their union cover? Writing $Y(x)$ for the greatest possible length, we prove
 
 $$Y(x)\ll \frac{x^2}{(\log x)^{2+1/32}}.$$
 
-Every residue assignment is allowed. The same argument gives $h(k)\ll k^2/(\log k)^{1/32}$ for the largest Jacobsthal function of a number with at most $k$ distinct prime factors. The estimates are asymptotic. Erdős's question about the full order of growth remains open. [Formal statement of Erdős 687](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/687.lean)
+The previous bound derived by H. J. van Veen has denominator $(\log x)^2(\log\log x)^2$. The gain replaces the iterated-logarithm factor with a fixed power of $\log x$. The order of growth asked for in Erdős problem 687 remains open. [Paper (PDF)](note.pdf) · [Van Veen’s derivation](https://github.com/30k30/scholia/tree/b072c89c3edac06521868e32cc15b2bc91bd8533/erdos-687) · [Problem statement](https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/687.lean)
 
-## Where the gain comes from
+The same argument bounds the length needed to guarantee an integer coprime to any modulus with at most $k$ distinct prime factors. For the maximal Jacobsthal function, it gives
 
-OpenAI's Theorem 1.2 lower-bounds how many positions remain after all primes through $z$. Banks, Ford and Tao give an upper bound on the number one further prime class can remove. We sum that cost separately for the primes from $z$ to $z(\log z)^{1/64}$. At that cutoff, the guaranteed count still exceeds the total cost. The note tracks the constant in the survivor estimate using the published reference-tree integrals. The [arithmetic appendix](constants.md) and its [exact checker](verify_constants.py) give the numerical inequalities.
+$$h(k)\ll\frac{k^2}{(\log k)^{1/32}}.$$
 
-The comparison is with the $x^2/((\log x)^2(\log\log x)^2)$ upper bound stated by HJ van Veen. A fixed positive power of $\log x$ eventually exceeds $(\log\log x)^2$. We have not established priority beyond the sources checked or obtained external peer review. [OpenAI's quantitative theorem](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/build/sections/introduction.tex#L130-L157) · [Banks, Ford and Tao, §2.3](https://doi.org/10.1007/s00222-023-01199-0) · [Van Veen's bound and Lean proof](https://github.com/30k30/scholia/tree/b072c89c3edac06521868e32cc15b2bc91bd8533/erdos-687)
+## Proof
 
-## Verification
+OpenAI’s survivor theorem counts the integers left uncovered after sieving an interval of length $\lfloor z^2/(\log z)^2\rfloor$ by all primes up to $z$. We use the progression estimate of Banks, Ford and Tao to bound how many of those integers each further prime can cover. Summing over $z<p\le z(\log z)^{1/64}$ costs less than the initial count, for every choice of residue classes. At least one integer survives at the larger cutoff. [OpenAI, Theorem 1.2](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf) · [Banks, Ford and Tao, §2.3](https://doi.org/10.1007/s00222-023-01199-0)
 
-Run the exact arithmetic checker with Python 3.
+## Sources and verification
 
-    python verify_constants.py
+The [LaTeX manuscript](note.tex) contains both proofs. The [arithmetic appendix](constants.md) gives the numerical bounds used in the paper. To reproduce the rational calculations, run `python verify_constants.py`.
 
-The [Lean 4.19 sources](lean419/) check the implication from uniform sieve estimates to the bound on the supremum. The exact coefficient version takes three explicit quantitative inputs: the initial survivor count, a per-prime progression bound and the prime reciprocal sum with its leading coefficient. The version asserting some positive logarithmic gain proves a sufficient reciprocal sum itself. The paper supplies the analytic inputs. The general-$k$ corollary is proved in the note.
+Lean 4.34.1 proves both bounds from the pinned Jacobsthal and sieve libraries. The formal proof uses a survivor coefficient of $0.0339$ and a progression coefficient of $2.14$. [Covering theorem](lean434/ExplicitUnrestricted.lean) · [Jacobsthal theorem](lean434/GeneralKExact.lean) · [Reproduce the proof](lean434/README.md)
 
-From a built mathlib checkout at revision c44e0c8ee63ca166450922a373c7409c5d26b00b, use Lean 4.19.0 and run
+The [Lean 4.19 sources](lean419/) give a shorter proof of the covering implication assuming the three sieve estimates. Its replay uses mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
 
-    lake env python /path/to/lean419/replay.py
-
-The replay compiles the local sources into a fresh directory and prints source hashes and axiom reports. This is a local kernel check of the stated implications. See [the arithmetic](constants.md) for the explicit coefficients used on paper.
-
-## Attribution
-
-Rahil Banthia directed the investigation. OpenAI Codex assisted with the derivation, drafting, and Lean formalization. The quantitative survivor theorem belongs to OpenAI. The progression subtraction method appears in Banks, Ford and Tao. Van Veen's derivation of the earlier unrestricted bound is the comparison. Cite the note using [CITATION.cff](CITATION.cff).
+Rahil Banthia directed the investigation. OpenAI Codex assisted with the derivation, writing and formalization. [Citation](CITATION.cff)

@@ -1,0 +1,142 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{29,70,102}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=linkblue,
+  pdfauthor={Rahil Banthia},pdftitle={A logarithmic gain for unrestricted prime coverings}]{hyperref}
+
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\formalstatus}{The \href{https://github.com/anotb/erdos-687-log-gain/tree/v0.1.0/lean434}{Lean 4 proofs} use a survivor coefficient of \(0.0339\) in \eqref{eq:core} and a progression coefficient of \(2.14\).}
+\newcommand{\OpenAIpaper}{https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\begin{document}
+\begin{center}
+{\LARGE A logarithmic gain for unrestricted prime coverings\par}
+\vspace{7pt}
+{\large Rahil Banthia\par}
+\vspace{4pt}
+Working paper v0.1.0, 3 December 2026
+\end{center}
+
+\noindent
+Let \(Y(x)\) be the largest integer \(y\) for which \([1,y]\cap\mathbb Z\) can be covered
+by one residue class modulo each prime \(p\le x\). Van Veen \cite{scholia} deduced
+\(Y(x)\ll x^2\big/((\log x)^2(\log\log x)^2)\) from OpenAI's bound for Jacobsthal's
+function \cite{oai}. We obtain a further logarithmic saving by applying the progression
+estimate of Banks, Ford and Tao \cite{bft} to the survivor count in \cite{oai}.
+
+\begin{theorem}
+As \(x\to\infty\),
+\[
+ Y(x)\ll \frac{x^2}{(\log x)^{2+1/32}} .
+\]
+\end{theorem}
+
+\begin{proof}
+Put \(L=\log z\), \(N=\lfloor z^2/L^2\rfloor\), and fix arbitrary classes
+\(a_p\bmod p\). Write \(S_t\) for the integers in \([1,N]\) outside the classes
+for \(p\le t\). For all sufficiently large \(z\), uniformly in the classes,
+\begin{equation}
+ |S_z|\ \ge\ 0.0313\,N\frac{\log L}{L^2}.
+ \label{eq:core}
+\end{equation}
+We give the constants in this application of \cite[Theorem 1.2]{oai}. In the notation of
+its Proposition 6.3 the normalized reference margin is
+\(Q=-1/100+2I/M_g\), with \(0<M_g\le 4e^\gamma\). Put \(\lambda=\log 2\). The
+loss expansion in that proposition gives
+\[
+\begin{aligned}
+ I &= 8/3-1-L_2-L_3-\textstyle\sum_{m\ge4} L_m,\\
+ L_2 &=-35/36-\lambda^2+3\lambda,\qquad
+ L_3=623/432-19\lambda/12+\lambda^2/3,\\
+ \sum_{m\ge4}L_m &\le
+ \frac12\left(\frac{3}{4\lambda^2}+\frac{3}{8\lambda}\right)
+ \left(1+2\lambda-\frac52\lambda^2-\frac83\lambda^3\right).
+\end{aligned}
+\]
+For the last inequality, replace \(1/m\) by \(1/4\) in the positive correction to the
+tail estimate in \cite[\S6]{oai}, and sum using
+\(\sum_{m\ge0}(m+1)^2t^m/m!=e^t(t^2+3t+1)\).
+Substituting \(0.69314<\lambda<0.69315\) bounds the three losses above by
+\(0.626785,\ 0.504811,\ 0.312321\), respectively. Thus \(I>0.2227\).
+Also \(\gamma\le H_{16}-4\log 2 < 0.609 < \log(37/20)\), so \(Q>0.0501\).
+
+Take \(c_L=0.0501e^\gamma\) in \cite[\S11.1]{oai}. The final comparison there gives
+\(|S_z|\ge (5/8)c_L N V_0/B^2\), where \(w=L/(\log L)^2\), \(B=L/\log w\) and
+\(V_0=\prod_{p\le w}(1-1/p)\). Mertens' formula gives
+\(V_0/B^2\sim e^{-\gamma}\log L/L^2\). Since \((5/8)\cdot 0.0501=0.0313125\),
+this proves \eqref{eq:core}.
+
+Set \(\kappa=1/64\) and \(x=zL^\kappa\). Since \(\sqrt{N/\log N}<z\), the
+progression estimate in \cite[\S2.3]{bft} gives, for each prime \(z<p\le x\),
+\[
+ \bigl|S_z\cap(a_p\bmod p)\bigr|
+ \le (2+o(1))\,\frac{N}{pL}.
+\]
+Indeed, their bound is \(2(N/p)/\log(2N/p)\), and \(\log(2N/p)\sim L\) uniformly in
+this range.
+
+\newpage
+By partial summation and the prime number theorem,
+\[
+ \sum_{z<p\le x}\frac1p
+ =\frac{\pi(x)}{x}-\frac{\pi(z)}{z}+\int_z^x\frac{\pi(t)}{t^2}\,dt
+ =(\kappa+o(1))\frac{\log L}{L}.
+\]
+The endpoint terms are \(O(1/L)\), and the integral is
+\((1+o(1))\log(1+\kappa\log L/L)\). Summing the losses in this band and applying
+\eqref{eq:core}, we obtain
+\[
+ |S_x|\ \ge\ (0.0313-1/32-o(1))\,N\frac{\log L}{L^2}>0.
+\]
+Hence \(Y(x)<N\). Every sufficiently large \(x\) has the form \(z(\log z)^\kappa\),
+and \(L\sim\log x\). The bound follows from \(N\le x^2/L^{2+2\kappa}\).
+\end{proof}
+
+Let \(j(d)\) denote the least length such that every interval of that many consecutive
+integers contains an integer coprime to \(d\). Write \(h(k)=\max_{\omega(d)\le k}j(d)\),
+where \(\omega(d)\) counts the distinct prime divisors of \(d\).
+
+\begin{corollary}
+As \(k\to\infty\), \(h(k)\ll k^2/(\log k)^{1/32}\).
+\end{corollary}
+
+\begin{proof}
+Set \(x=k\log k\) and choose \(z,N\) as above. For any \(d\) with
+\(\omega(d)\le k\) and any interval starting at \(b+1\), take
+\(a_p\equiv-b\bmod p\) for \(p\mid d\), assigning the other primes through \(x\)
+arbitrary classes. At most \(k\) divisor primes exceed \(x\).
+For each such prime the interval in progression coordinates has length at most
+\(\lceil N/x\rceil+2\). Applying the upper sieve on an enclosing segment of this
+length as in \cite[\S11.2]{oai} bounds the total further loss by
+\[
+ O\!\left(k+\frac{kN}{x\log(N/x)}\right)
+ = O\!\left(k+\frac{N}{(\log k)^2}\right)
+ = o\!\left(N\frac{\log L}{L^2}\right).
+\]
+A survivor yields an integer coprime to \(d\) in the original interval. Thus
+\(j(d)\le N\ll k^2/(\log k)^{2\kappa}\).
+\end{proof}
+
+\noindent\textit{Formalization.} \formalstatus
+
+\smallskip
+\noindent\textit{Acknowledgment.}
+Rahil Banthia directed the investigation. OpenAI Codex assisted with derivation, drafting
+and Lean formalization.
+
+\begin{thebibliography}{3}
+\small
+\bibitem{oai} OpenAI. \href{\OpenAIpaper}{\emph{A quadratic bound for Jacobsthal's function}}.
+Manuscript, September 2026.
+\bibitem{bft} W.~Banks, K.~Ford and T.~Tao.
+\href{https://doi.org/10.1007/s00222-023-01199-0}{Large prime gaps and probabilistic models}.
+\emph{Invent. Math.} \textbf{233} (2023), 1471--1518.
+\bibitem{scholia} H.~J.~van Veen.
+\href{https://github.com/30k30/scholia/tree/b072c89c3edac06521868e32cc15b2bc91bd8533/erdos-687}{\emph{Erd\H{o}s \#687 from the quadratic Jacobsthal bound}}.
+Scholia, October 2026.
+\end{thebibliography}
+\end{document}

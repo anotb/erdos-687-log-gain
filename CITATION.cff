@@ -5,6 +5,8 @@ authors:
   - family-names: "Banthia"
     given-names: "Rahil"
 version: "0.1.0"
+date-released: "2026-12-03"
+repository-code: "https://github.com/anotb/erdos-687-log-gain"
 preferred-citation:
   type: report
   title: "A logarithmic gain for unrestricted prime coverings"
@@ -13,3 +15,4 @@ preferred-citation:
       given-names: "Rahil"
   year: 2026
   version: "0.1.0"
+  url: "https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.1.0"
