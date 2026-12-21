@@ -19,7 +19,9 @@ This improves the lower estimate in [Banks, Ford and Tao, (1.12)](https://arxiv.
 
 The quantitative argument combines estimates from [xiao-qiu-qiu’s December 15 proof](https://github.com/xiao-qiu-qiu/jacobsthal-superlogarithmic-lean/releases/tag/v2.0.0) with [OpenAI’s Dirichlet theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean). The earlier result already gives the length scale for complete coverings. The direct argument keeps whole groups of primes in [Hoonseok Yoon’s sieve](https://doi.org/10.5281/zenodo.25373124). We make no claim of priority.
 
-**Erdős 687(iii) remains open.** The question asks for $Y(x)=O_\varepsilon(x^{1+\varepsilon})$ for every $\varepsilon>0$. Neither proof reaches a fixed exponent below two. The Palomar and Formal Conjectures links below concern the December 4 result.
+**Erdős 687(iii) remains open.** The question asks for $Y(x)=O_\varepsilon(x^{1+\varepsilon})$ for every $\varepsilon>0$. Neither proof reaches a fixed exponent below two.
+
+[Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000097&version=1) records the quantitative count and seven related statements. [Formal Conjectures PR #11070](https://github.com/google-deepmind/formal-conjectures/pull/11070) adds the stronger bounds for Erdős #687 and #970. The December 4 results keep their original links below.
 
 Rahil Banthia directed the work. OpenAI GPT 6.3 Astra developed the two new arguments and Lean proofs. Gemini 4 Neon reviewed the manuscripts. Each project includes its own attribution and licensing information. See [citation metadata](CITATION.cff).
 
