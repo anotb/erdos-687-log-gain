@@ -1,0 +1,12 @@
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+✔ [3852/3872] Built IntervalRate.Partial (1.8s)
+✔ [3855/3872] Built IntervalRate.Scale (1.6s)
+✔ [3944/3948] Built IntervalRate.Targets (2.3s)
+✔ [3946/3961] Built IntervalRate.Initial (2.6s)
+✔ [4167/4176] Built IntervalRate.Selection (2.6s)
+✔ [4457/4481] Built IntervalRate.Beyond (2.7s)
+✔ [4770/4793] Built IntervalRate.Root (2.3s)
+✔ [4940/7728] Built IntervalRate.Arbitrary (2.7s)
+✔ [7726/7728] Built IntervalRate.Main (6.9s)
+✔ [7727/7728] Built Solution (3.4s)
+Build completed successfully (7728 jobs).

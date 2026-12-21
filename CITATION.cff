@@ -1,18 +1,18 @@
 cff-version: 1.2.0
-message: "Please cite the research note when referring to this result."
-title: "A logarithmic gain for unrestricted prime coverings"
+message: Cite the paper and version corresponding to the result used.
+title: Prime coverings and the number of survivors
 authors:
-  - family-names: "Banthia"
-    given-names: "Rahil"
-version: 0.2.1
-date-released: "2026-12-04"
-repository-code: "https://github.com/anotb/erdos-687-log-gain"
+- family-names: Banthia
+  given-names: Rahil
+version: 0.3.0
+date-released: '2026-12-21'
+repository-code: https://github.com/anotb/erdos-687-log-gain
 preferred-citation:
   type: report
-  title: "A logarithmic gain for unrestricted prime coverings"
+  title: A quantitative lower bound for the interval sieve of Banks, Ford and Tao
   authors:
-    - family-names: "Banthia"
-      given-names: "Rahil"
+  - family-names: Banthia
+    given-names: Rahil
   year: 2026
-  version: "0.2.1"
-  url: "https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1"
+  version: 0.3.0
+  url: https://github.com/anotb/erdos-687-log-gain/blob/v0.3.0/survivors/quantitative/paper/rate.pdf

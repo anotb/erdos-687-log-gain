@@ -1,0 +1,248 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=.94in,bottom=.97in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,lmodern,microtype,hyperref}
+\definecolor{ink}{HTML}{153B56}
+\definecolor{sea}{HTML}{086661}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+  pdftitle={Survivors in the interval sieve of Banks, Ford and Tao},pdfauthor={Rahil Banthia}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}The interval sieve \quad / \quad Survivor counts}
+\fancyhead[R]{\small\color{ink}21 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\newcommand{\head}[1]{\par\vspace{5pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\subhead}[1]{\par\vspace{2pt}{\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\src}[1]{\texttt{\small #1}}
+\newcommand{\W}{W}
+\newcommand{\Sift}{S}
+\newcommand{\bft}{\href{https://ford126.web.illinois.edu/wwwpapers/gaps-model.pdf}{Banks, Ford and Tao}}
+\newcommand{\yoon}{\href{https://doi.org/10.5281/zenodo.25373124}{Yoon}}
+\newcommand{\vzero}{V_0}
+\newcommand{\R}{\mathcal R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{{\bf 1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\bfseries\color{sea} NUMBER THEORY \quad / \quad INTERVAL SIEVES \hfill 21 DECEMBER 2026}
+\par\vspace{6pt}
+{\LARGE\bfseries\color{ink} Survivors in the interval sieve\\[3pt] of Banks, Ford and Tao\par}
+\vspace{3pt}
+{\large Rahil Banthia\par}
+\vspace{5pt}
+
+Write the integers from $0$ to $y$ on a board. For each prime $p$ up to
+$\sqrt{y/\log y}$, choose one remainder and erase every integer with that
+remainder modulo $p$. Even an adversary who knows the entire board in
+advance must leave more than any fixed multiple of
+$y\log\log y/(\log y)^2$ integers, once $y$ is large enough.
+
+\head{1 \quad The statement}
+For $f$ assigning one class to each prime, let
+\[
+ \Sift_f(N,u)=\#\{1\le n\le N:\ n\not\equiv f(p)\pmod p
+                         \text{ for all primes }p\le u\}.
+\]
+For real $y\ge 2$, let $\W_y$ be the minimum over $f$ of the corresponding
+count in the \emph{closed} interval $[0,y]$ with $u=\sqrt{y/\log y}$.
+This is the deterministic minimum in \bft, (1.11).
+For $y>\mathrm e$ put $D(y)=y\log\log y/(\log y)^2$. All logarithms are natural.
+
+\subhead{Theorem}
+For every fixed nonnegative integer $b$ and every $C>0$, all sufficiently
+large integers $y$ satisfy
+\begin{equation}\label{main}
+ \Sift_f\big(y,\sqrt y\,(\log y)^b\big)\ \ge\ C D(y)
+ \qquad\text{for every } f .
+\end{equation}
+In particular, as $y$ tends to infinity over the reals,
+\begin{equation}\label{limit}
+                       \W_y/D(y)\ \longrightarrow\ +\infty .
+\end{equation}
+
+Equation \eqref{limit} improves the lower estimate $(4+o(1))D(y)$ in
+(1.12) of that paper, as requested in its Section 1.7, question 1.
+The upper order $y/\log y$ remains out of reach here.
+
+\subhead{Why the coefficient matters}
+\yoon's \href{https://github.com/hoonseokyoon/prime-coverings/blob/169633a04d66f84de6bec4fbcf1285be6b6850ad/Solution.lean\#L67-L76}{Theorem 1.2}
+already yields a fixed positive multiple of $D(y)$ at the cutoff in
+\eqref{main}. We recover an arbitrary multiplier $C$ by keeping or
+discarding entire groups of first primes in his proof. This leaves
+the near-linear bound in
+\href{https://www.erdosproblems.com/687}{Erd\H os problem 687} open.
+
+\clearpage
+\head{2 \quad What can be retained in the sieve}
+Fix $a\ge 2$ and let real $z$ tend to infinity. Use the parameters of
+\yoon, Sections 2, 7 and 8,
+\[
+ L=\log z,\quad w=L/(\log L)^2,\quad B=L/\log w,\quad
+ \vzero=\prod_{p\le w}(1-1/p),\quad N=\lfloor z^2/L^a\rfloor .
+\]
+The tree uses $N_*=\lfloor z^2/L^2\rfloor$ to decide which terms to
+expand, and $N$ for counting. The following argument leaves both lengths
+unchanged. Products and sums indexed by primes always use primes only.
+
+\subhead{The root and its children}
+Let $A$ count the integers $1\le n\le N$ avoiding the chosen classes through $w$.
+For $w<p\le z$, let $A_p$ count those points whose \emph{least} further
+hit is $p$. The other primes still tested at that child are $w<t<p$.
+Thus for $w\le u\le z$,
+\[
+ \Sift_f(N,u)=A-\sum_{w<p\le u} A_p .
+\]
+Write $\R$ and $\R_p$ for the corresponding reference values of the
+full tree. The root retains every child, so $\R=N\vzero-\sum_p\R_p$,
+where the index range is $w<p\le z$. At a node with path product $d$,
+the reference is $N\vzero/d$ times the reference polynomial.
+
+\subhead{The signed comparison}
+The root estimate from the OpenAI reference limit and Banthia's
+numerical margin gives $\R\ge 4E$ for large $z$, where
+\[
+         E=c_0N\vzero/B^2,\qquad c_0=313e^\gamma/10000 .
+\]
+\yoon's cut has three costs, for the interior and the good and exceptional
+entries. Each sums nonnegative charges and is at most $E$. The cut,
+bins and threshold in $z$ are uniform in $f$. A signed correction
+$G$ is summed over early stops at positive even depths. Restricting
+the \href{https://github.com/hoonseokyoon/prime-coverings/blob/169633a04d66f84de6bec4fbcf1285be6b6850ad/PrimeCover/Tree.lean\#L271-L380}{cut comparison}
+to first primes in $\K$ gives
+\begin{equation}\label{cut}
+ A-N\vzero+\sum_{p\in\K}(\R_p-A_p)
+        \ \ge\ G_{\K}-3E .
+\end{equation}
+Indeed, expand the retained child differences at the same cut. They
+give the restricted correction $G_{\K}$ minus their costs. Include
+the root error once in the interior cost. Charging the omitted branches
+their nonnegative costs as well restores the three full bounds and
+can only weaken the inequality.
+
+\subhead{The choice that preserves the sign}
+The proof of \yoon's Proposition 7.3 groups the early stops by fixing all
+but one prime and varying that prime within one bin. Each group has
+nonnegative total. The first bin stays fixed even when the varying
+prime comes first. Hence keeping \emph{whole first bins} preserves
+$G_{\K}\ge0$, without any sign assumption on individual stops.
+
+\clearpage
+\head{3 \quad Recovering the omitted contributions}
+Fix a positive integer $k$, put $u=z/L^k$ and retain precisely those
+first bins whose lower endpoint is at most $u$. The \href{https://github.com/anotb/erdos-687-log-gain/blob/v0.3.0/survivors/direct/IntervalSieve/GroupedMask.lean\#L68-L90}{bin bounds}
+give $0<l\le p\le2l$ for each prime in the bin starting at $l$. Hence $\K$ contains every available
+$p\le u$ and none above $2u$. Eventually $w<u<2u<z$.
+From \eqref{cut} and the root identity,
+\begin{align*}
+ \Sift_f(N,u)
+ &\ge A-\sum_{p\in\K} A_p\\
+ &=\R+\sum_{p\notin\K}\R_p+A-N\vzero+\sum_{p\in\K}(\R_p-A_p)\\
+ &\ge E+\sum_{p\notin\K}\R_p .
+\end{align*}
+Complements here refer to first primes in $(w,z]$. Allowing a bin to
+straddle $u$ is harmless because the extra subtracted counts are
+nonnegative.
+
+\subhead{The comparison at an odd child}
+On the full reference tree let $P(v)$ be the normalized polynomial at
+node $v$, $T_v$ its available primes and $J(v)=\prod_{t\in T_v}(1-1/t)$.
+For the child $v_t$, $T_{v_t}=\{q\in T_v:q<t\}$. Then
+\[
+ P(v)=1-\sum_{\text{admitted }t}\frac{P(v_t)}t,
+ \qquad J(v)=1-\sum_{t\in T_v}\frac{J(v_t)}t .
+\]
+The second identity partitions by the least hit. The full tree
+\href{https://github.com/hoonseokyoon/prime-coverings/blob/169633a04d66f84de6bec4fbcf1285be6b6850ad/PrimeCover/Tree.lean\#L121-L125}{admits every child at even depth}.
+At a leaf $P=1\ge J$, with equality at even depth since then $T_v$
+is empty. Going up, induction gives $P\le J$ at even depth and $P\ge J$
+at odd depth, where omitted $J(v_t)/t$ are nonnegative. Therefore
+\[
+  \R_p\ge \frac{N\vzero}{p}\prod_{w<t<p}(1-1/t)
+         =\frac Np\prod_{t<p}(1-1/t)\ge\frac Np\prod_{t\le z}(1-1/t).
+\]
+
+\subhead{The prime sum}
+Use just the omitted primes $2u<p\le z$. Mertens' estimates give,
+eventually for each fixed $k$,
+\begin{align*}
+ \prod_{t\le z}(1-1/t)&\ge e^{-\gamma-1}/L,\\
+ \sum_{2u<p\le z}\frac{\log p}{p}
+ &= \log z-\log(2u)+O(1)\ \ge\ \tfrac12 k\log L .
+\end{align*}
+Since $\log p\le L$, multiplying the estimates yields
+\begin{equation}\label{gain}
+ \Sift_f(N,z/L^k)\ge c_1 kN\,\frac{\log\log z}{(\log z)^2},
+ \qquad c_1=\tfrac12 e^{-\gamma-1}.
+\end{equation}
+The absolute coefficient $c_1$ is independent of $a,k,f$. The threshold
+can depend on both $a$ and $k$.
+
+\clearpage
+\head{4 \quad Fixing the interval length}
+Given $b,C$ choose an integer $k\ge1$ with $c_1k\ge 4C$. Set
+\[
+       t=\sqrt y,\quad d=k+b+1,\quad z=t(\log t)^d,\quad a=2d .
+\]
+Then $\log z/\log t\to1$ and $N=\lfloor y(\log t/\log z)^{2d}\rfloor$,
+so $y/2\le N\le y$ eventually. Also
+\[
+  \frac{z/(\log z)^k}{\sqrt y(\log y)^b}
+     =\frac{\log t}{2^b}\left(\frac{\log t}{\log z}\right)^k
+         \longrightarrow\infty .
+\]
+For large $y$, $\log\log y/(\log y)^2\le
+2\log\log z/(\log z)^2$. Enlarging the counting interval and lowering
+the cutoff both preserve survivors. Equation \eqref{gain} now gives
+\eqref{main}. For real $y$, take $n=\lfloor y\rfloor$. Eventually
+$y/\log y\le n$ and $D(y)\le4D(n)$. Apply \eqref{main} at $n$
+with $b=0$ and coefficient $4C$, and include zero if it survives.
+The bound is uniform in $f$, so minimizing proves \eqref{limit}.
+
+\subhead{Relation to prior work}
+The earlier \href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/NumberTheory/Jacobsthal}{OpenAI sieve},
+\href{https://github.com/anotb/erdos-687-palomar/tree/448df91424da4b0908348bfaa4b92a6275d7cfb0}{Banthia's margin}
+and \href{https://github.com/hoonseokyoon/prime-coverings/tree/169633a04d66f84de6bec4fbcf1285be6b6850ad}{Yoon's two-length estimates}
+supply the analytic inputs. In Yoon's final bound $N\vzero/B^2\sim
+4e^{-\gamma}D(N)$ for every fixed $a$. Varying $a$ in that conclusion
+alone leaves the leading coefficient unchanged. Retaining whole groups
+inside the proof produces the factor $k$ in \eqref{gain}.
+
+The \href{https://github.com/anotb/erdos-687-log-gain/blob/v0.3.0/survivors/quantitative/paper/rate.pdf}{companion note}
+deduces $\gg D(y)\log\log y$ survivors beyond the square root
+from estimates of \href{https://github.com/xiao-qiu-qiu/jacobsthal-superlogarithmic-lean/tree/48cf4ece9f334a68ddf817efcdada2e2bf14b989}{xiao-qiu-qiu (15 December 2026)}
+and \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{OpenAI's Dirichlet nonvanishing theorem}.
+The proof here avoids that extra analytic input. We make no priority claim.
+
+\subhead{Where the proof lives}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Modules inside \src{IntervalSieve/}\\
+\midrule
+Choice of bins and cut & \src{GroupedKeys}, \src{GroupedMoving}, \src{Selection}\\
+Branch and root inequalities & \src{AssemblyCut}, \src{AssemblyRoot}, \src{Assembly}\\
+Independent product and weights & \src{UpperChild}, \src{BandFinite}, \src{Band}\\
+Lengths, minimum and theorems & \src{Rescale}, \src{Extremal}, \src{Main}\\
+\bottomrule
+\end{tabular}
+
+\subhead{Checking the result}
+In \href{https://github.com/anotb/erdos-687-log-gain/blob/v0.3.0/survivors/direct/IntervalSieve/Main.lean}{\src{Main.lean}},
+\src{many\_survivors} in \src{PrimeCover.IntervalSieve} uses $1\le n\le y$.
+The second theorem, \src{BanksFordTao.tendsto\_W}, includes zero.
+The proof was checked with Lean 4.35.0-rc2,
+con-ron and NanoDa. The \href{https://github.com/anotb/erdos-687-log-gain/blob/v0.3.0/survivors/direct/verification/README.md}{verification notes}
+give the exact comparison and axiom checks.
+
+{\small Rahil Banthia directed the work. OpenAI GPT 6.3 Astra developed
+the argument and wrote the Lean proof and note. Gemini 4 Neon reviewed
+the manuscript.}
+
+\end{document}

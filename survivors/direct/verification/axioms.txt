@@ -1,0 +1,4 @@
+'BanksFordTao.W_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BanksFordTao.W_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BanksFordTao.tendsto_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCover.IntervalSieve.many_survivors' depends on axioms: [propext, Classical.choice, Quot.sound]

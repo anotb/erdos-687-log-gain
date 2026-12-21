@@ -1,0 +1,71 @@
+An interval sieve at the square root
+
+The new statements, first-bin pruning, estimates and assembly are under
+IntervalSieve/. OpenAI GPT 6.3 Astra prepared the proof for Rahil Banthia. The files under
+IntervalSieve/ adapt parts of the two-length sieve and its upstream inputs.
+Their headers describe the specific contributions where they reuse code.
+
+This project redistributes the dependency sources and internal proof modules
+of Hoonseok Yoon's Lean companion at
+https://github.com/hoonseokyoon/prime-coverings/tree/169633a04d66f84de6bec4fbcf1285be6b6850ad
+See provenance/yoon-files.json for the source hashes. The entry point
+Solution.lean, project name and documentation have been replaced. The original
+registry metadata, Challenge and outer theorems are not part of this package.
+The notices below are reproduced from the companion. Paths referring to
+its entry points and documentation are relative to that upstream repository.
+
+Arbitrary logarithmic savings for prime coverings and Jacobsthal's function
+Copyright 2026 Hoonseok Yoon
+Lean companion, licensed under the Apache License, Version 2.0.
+
+PrimeCover/Statement.lean adapts the four definitions Covered, Y,
+IsJacobsthalBound and h from the Palomar Challenge.lean of Rahil Banthia.
+https://github.com/anotb/erdos-687-palomar/blob/d2509d5b084331ee37b4bb68fbd0b1a103b0fdf4/Challenge.lean
+Copyright 2026 The Formal Conjectures Authors (covering and Jacobsthal definitions).
+Copyright 2026 Rahil Banthia (adaptation).
+Changes include the namespace, import visibility, a survivor function,
+new quantitative targets and explicit witnesses.
+
+OpenAI, A quadratic bound for Jacobsthal's function, 2026.
+Lean sources at fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb.
+https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/NumberTheory/Jacobsthal
+https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/LICENSE
+This companion includes adaptations of OpenAI's Apache-2.0 code.
+The adaptations include PrimeCover/HistoryBridge.lean, PrimeCover/InteriorSupport.lean
+and the following modules under Upstream/
+Moving, ThinPolynomial, ThinCollision, ThinInverse, LargeModulusOpenAI,
+SmallModulusSieve and SmallBrun. The file headers and proof map describe
+the changes to parameters, length scales, interpolation and the sieve inputs.
+
+Rahil Banthia, A logarithmic gain for unrestricted prime coverings, 2026.
+https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1
+Upstream/Margin.lean applies Banthia's numerical reference margin.
+The five JacobsthalLogGain files and the selected dependency sources
+are taken from Rahil Banthia's Lean 4.35 module port.
+https://github.com/anotb/erdos-687-palomar/tree/448df91424da4b0908348bfaa4b92a6275d7cfb0
+
+Changes for the present repository
+The proof modules by Yoon have module headers, public imports and exposed
+sections. The path enumerator in PrimeCover/Envelope.lean is public.
+Upstream/Margin.lean imports the ported version of ReferenceEighth.
+Challenge.lean and Solution.lean adapt the covering and signed-interval
+definitions to the paper's cutoff and individual supremum conventions.
+The dependency set has been restricted to the proof's import closure.
+See README.md and deps/README.md for the source mapping and changes.
+
+The following notice is reproduced from Banthia's repository.
+
+A logarithmic gain for unrestricted prime coverings
+Copyright 2026 Rahil Banthia
+
+The covering and signed-interval definitions are adapted from Google DeepMind's
+Formal Conjectures, copyright 2026 The Formal Conjectures Authors, Apache-2.0.
+Source: https://github.com/google-deepmind/formal-conjectures/tree/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures
+
+The development adapts parts of OpenAI's Jacobsthal proof, released under
+Apache-2.0, and builds on PrimeNumberTheoremAnd and other proof libraries.
+The dependency sources, their revisions and original notices are documented in
+deps/provenance.json, deps/attribution/ and deps/NOTICE.
+
+Original proof release:
+https://github.com/anotb/erdos-687-log-gain/tree/v0.2.0/lean434
